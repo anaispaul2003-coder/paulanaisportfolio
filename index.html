@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio de Anaïs Paul, designer d'espace à Nice. Architecture intérieure, scénographie, plans et rendus.">
+  <title>Anaïs Paul - Designer d'espace</title>
+  <style>
+    :root {
+      --paper: #ded9d1;
+      --surface: #f7f6f3;
+      --ink: #402921;
+      --black: #101010;
+      --muted: #a6998f;
+      --line: rgba(64, 41, 33, .18);
+      --field: #d5e7f2;
+      --wood: #9c704f;
+      --earth: #593a27;
+      --white: #fffefa;
+      --shadow: 0 22px 58px rgba(64, 41, 33, .18);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Helvetica Neue LT Pro", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 300;
+      line-height: 1.5;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px clamp(18px, 4vw, 56px);
+      color: var(--white);
+      mix-blend-mode: difference;
+    }
+
+    .brand {
+      font-size: .82rem;
+      font-weight: 300;
+      letter-spacing: 0;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 2vw, 28px);
+      font-size: .86rem;
+      font-weight: 300;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav a {
+      opacity: .86;
+    }
+
+    .nav a:hover {
+      opacity: 1;
+    }
+
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      opacity: .86;
+    }
+
+    .nav-toggle::after {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-right: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+      transform: translateY(-2px) rotate(45deg);
+    }
+
+    .subnav {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      display: grid;
+      min-width: 132px;
+      padding: 8px;
+      border: 1px solid rgba(255, 254, 250, .34);
+      border-radius: var(--radius);
+      background: rgba(16, 16, 16, .78);
+      backdrop-filter: blur(14px);
+      opacity: 0;
+      transform: translateY(-4px);
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+
+    .subnav a {
+      padding: 8px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .subnav a:hover {
+      background: rgba(255, 254, 250, .12);
+    }
+
+    .nav-item:hover .subnav,
+    .nav-item:focus-within .subnav {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .nav-item:hover .nav-toggle,
+    .nav-item:focus-within .nav-toggle {
+      opacity: 1;
+    }
+
+    .hero {
+      min-height: 92vh;
+      position: relative;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      color: var(--white);
+      background: var(--black);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(64, 41, 33, .86) 0%, rgba(64, 41, 33, .5) 46%, rgba(64, 41, 33, .08) 100%),
+        linear-gradient(0deg, rgba(16, 16, 16, .72) 0%, rgba(16, 16, 16, 0) 45%);
+      pointer-events: none;
+    }
+
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 150px 0 76px;
+    }
+
+    .kicker {
+      margin: 0 0 18px;
+      color: var(--field);
+      font-size: .78rem;
+      font-weight: 300;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 820px;
+      margin-bottom: 22px;
+      font-family: "Helvetica Neue LT Pro", "Helvetica Neue", Arial, sans-serif;
+      font-size: clamp(3.2rem, 8.2vw, 8rem);
+      font-weight: 300;
+      line-height: .92;
+      letter-spacing: 0;
+    }
+
+    .hero-text {
+      max-width: 650px;
+      margin-bottom: 34px;
+      color: rgba(255, 250, 242, .88);
+      font-size: clamp(1.05rem, 1.6vw, 1.36rem);
+    }
+
+    .hero-actions,
+    .doc-links,
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid currentColor;
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      font-size: .84rem;
+      font-weight: 300;
+      line-height: 1;
+      transition: transform .2s ease, background-color .2s ease, color .2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button.primary {
+      border-color: var(--white);
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .button.dark {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .section {
+      position: relative;
+      padding: clamp(72px, 10vw, 130px) clamp(18px, 4vw, 56px);
+    }
+
+    .section.alt {
+      background: var(--surface);
+    }
+
+    .section::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 10px;
+      opacity: .42;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 6px, rgba(89, 58, 39, .26) 6px 7px, transparent 7px 11px),
+        linear-gradient(90deg, var(--field), var(--wood), var(--earth), var(--ink));
+      background-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    .wrap {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(320px, 1.1fr);
+      gap: clamp(30px, 6vw, 82px);
+      align-items: start;
+    }
+
+    .section-label {
+      margin-bottom: 16px;
+      color: var(--earth);
+      font-size: .78rem;
+      font-weight: 300;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      max-width: 740px;
+      margin-bottom: 20px;
+      font-family: "Helvetica Neue LT Pro", "Helvetica Neue", Arial, sans-serif;
+      font-size: clamp(2.1rem, 4vw, 4.4rem);
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin-bottom: 10px;
+      font-size: clamp(1.2rem, 1.8vw, 1.65rem);
+      line-height: 1.14;
+      letter-spacing: 0;
+      font-weight: 300;
+    }
+
+    .lead {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 1.55vw, 1.28rem);
+      font-weight: 300;
+    }
+
+    .about-list {
+      display: grid;
+      gap: 1px;
+      margin-top: 12px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .about-list div {
+      display: grid;
+      grid-template-columns: 128px 1fr;
+      gap: 18px;
+      padding: 18px;
+      background: var(--surface);
+    }
+
+    .about-list dt {
+      color: var(--muted);
+      font-size: .8rem;
+      font-weight: 300;
+      text-transform: uppercase;
+    }
+
+    .about-list dd {
+      margin: 0;
+      font-weight: 300;
+    }
+
+    .project-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+      gap: clamp(28px, 5vw, 72px);
+      align-items: end;
+      margin-bottom: 38px;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .meta div {
+      min-height: 100px;
+      padding: 18px;
+      background: var(--paper);
+    }
+
+    .meta span {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--muted);
+      font-size: .75rem;
+      font-weight: 300;
+      text-transform: uppercase;
+    }
+
+    .feature-image,
+    .wide-image {
+      overflow: hidden;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      background: var(--field);
+    }
+
+    .feature-image img {
+      width: 100%;
+      height: clamp(360px, 58vw, 720px);
+      object-fit: cover;
+    }
+
+    .wide-image img {
+      width: 100%;
+      height: auto;
+    }
+
+    .story-grid,
+    .process-grid {
+      display: grid;
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .story-grid {
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+      margin-top: 42px;
+      align-items: stretch;
+    }
+
+    .story-copy {
+      padding: clamp(26px, 4vw, 46px);
+      background: var(--surface);
+    }
+
+    .story-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .story-image {
+      margin: 0;
+      background: var(--surface);
+    }
+
+    .story-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      object-fit: contain;
+      padding: clamp(18px, 3vw, 34px);
+    }
+
+    .process-grid {
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 42px;
+    }
+
+    .process-grid article {
+      min-height: 230px;
+      padding: clamp(22px, 3vw, 34px);
+      background: var(--surface);
+    }
+
+    .process-grid span {
+      display: inline-flex;
+      width: 34px;
+      height: 34px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--earth);
+      font-weight: 300;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+      margin-top: 38px;
+    }
+
+    .gallery figure {
+      margin: 0;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--field);
+    }
+
+    .gallery figure:nth-child(1) {
+      grid-column: span 7;
+    }
+
+    .gallery figure:nth-child(2) {
+      grid-column: span 5;
+    }
+
+    .gallery figure:nth-child(3),
+    .gallery figure:nth-child(4),
+    .gallery figure:nth-child(5) {
+      grid-column: span 6;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      transition: transform .45s ease;
+    }
+
+    .gallery figure:hover img {
+      transform: scale(1.025);
+    }
+
+    figcaption {
+      padding: 13px 15px 15px;
+      color: var(--muted);
+      font-size: .9rem;
+      background: var(--surface);
+    }
+
+    .documents {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      gap: clamp(28px, 5vw, 72px);
+      align-items: start;
+    }
+
+    .doc-list {
+      display: grid;
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .doc {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 20px;
+      background: var(--surface);
+    }
+
+    .doc strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 1.02rem;
+      font-weight: 300;
+    }
+
+    .doc span {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .doc em {
+      color: var(--earth);
+      font-style: normal;
+      font-weight: 300;
+      text-transform: uppercase;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 26px;
+      align-items: end;
+      padding: clamp(34px, 5vw, 64px);
+      border-radius: var(--radius);
+      color: var(--white);
+      background: var(--ink);
+    }
+
+    .contact h2 {
+      margin-bottom: 12px;
+    }
+
+    .contact .section-label {
+      color: var(--field);
+    }
+
+    .contact p {
+      max-width: 640px;
+      margin-bottom: 0;
+      color: rgba(255, 250, 242, .78);
+      font-size: 1.08rem;
+    }
+
+    .contact .button {
+      color: var(--white);
+    }
+
+    footer {
+      padding: 28px clamp(18px, 4vw, 56px);
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+    }
+
+    @media (max-width: 900px) {
+      .site-header {
+        position: absolute;
+        color: var(--white);
+        mix-blend-mode: normal;
+      }
+
+      .nav {
+        gap: 12px;
+        font-size: .78rem;
+      }
+
+      .split,
+      .project-intro,
+      .documents,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .meta,
+      .story-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery figure:nth-child(n) {
+        grid-column: auto;
+      }
+
+      .gallery img {
+        height: auto;
+        min-height: 260px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .site-header {
+        align-items: flex-start;
+      }
+
+      .nav {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .subnav {
+        right: auto;
+        left: 0;
+      }
+
+      .hero {
+        min-height: 88vh;
+      }
+
+      .hero-content {
+        padding-bottom: 44px;
+      }
+
+      .about-list div,
+      .doc {
+        grid-template-columns: 1fr;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      footer .wrap {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" aria-label="Navigation principale">
+    <a class="brand" href="#top">Anaïs Paul</a>
+    <nav class="nav">
+      <a href="#profil">Profil</a>
+      <div class="nav-item">
+        <a class="nav-toggle" href="#projets">Projet</a>
+        <div class="subnav" aria-label="Projets">
+          <a href="#projets">Re:Form</a>
+          <a href="#manege">Manège</a>
+        </div>
+      </div>
+      <a href="#documents">Documents</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Accueil">
+      <img src="assets/interieur.jpg" alt="Rendu d'un espace intérieur en bois ouvert sur un paysage végétal">
+      <div class="hero-content">
+        <p class="kicker">Designer d'espace - Nice, Côte d'Azur</p>
+        <h1>Anaïs Paul</h1>
+        <p class="hero-text">Architecture intérieure et scénographie, du concept aux plans d'exécution, avec une attention portée aux usages, aux matières et à la relation au paysage.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projets">Voir les projets</a>
+          <a class="button" href="mailto:anais.paul@mail-edc.com">Me contacter</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="profil">
+      <div class="wrap split">
+        <div>
+          <p class="section-label">Profil</p>
+          <h2>Concevoir des lieux lisibles, sensibles et constructibles.</h2>
+        </div>
+        <div>
+          <p class="lead">Diplômée en design d'espace, je travaille sur des projets d'architecture intérieure et de scénographie. Mon approche relie l'ambiance, le dessin technique et la narration spatiale afin de faire avancer un projet depuis l'intention jusqu'au dossier d'exécution.</p>
+          <dl class="about-list">
+            <div>
+              <dt>Logiciels</dt>
+              <dd>SketchUp, D5, AutoCAD, Photoshop</dd>
+            </div>
+            <div>
+              <dt>Domaines</dt>
+              <dd>Architecture intérieure, scénographie, plans, coupes, rendus</dd>
+            </div>
+            <div>
+              <dt>Localisation</dt>
+              <dd>Nice - Côte d'Azur</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="projets">
+      <div class="wrap">
+        <div class="project-intro">
+          <div>
+            <p class="section-label">Projet sélectionné</p>
+            <h2>Ré-Form, reconversion du tremplin olympique.</h2>
+            <p class="lead">À Saint-Nizier-du-Moucherotte, le projet réhabilite le tremplin olympique des JO d'hiver de 1968 et sa tour des juges. L'ancienne infrastructure sportive devient un parcours ludique pour les enfants et un refuge habité, sans effacer sa mémoire architecturale.</p>
+          </div>
+          <div class="meta" aria-label="Informations projet">
+            <div>
+              <span>Type</span>
+              Scénographie spatiale
+            </div>
+            <div>
+              <span>Lieu</span>
+              Saint-Nizier-du-Moucherotte
+            </div>
+            <div>
+              <span>Pièces</span>
+              Plans, coupes, rendus
+            </div>
+            <div>
+              <span>Année</span>
+              2026
+            </div>
+          </div>
+        </div>
+
+        <figure class="feature-image">
+          <img src="assets/vue-tremplin.jpg" alt="Vue aérienne d'un tremplin blanc dans une forêt enneigée" loading="lazy">
+        </figure>
+
+        <div class="story-grid">
+          <div class="story-copy">
+            <p class="section-label">Histoire et intention</p>
+            <h3>Transformer un lieu de jugement en lieu de vie.</h3>
+            <p>Conçue pour surveiller et dominer le saut, la tour des juges était au cœur du dispositif olympique de 1968. Détachée du tremplin mais reliée par un tunnel souterrain encore empruntable, elle offrait aux officiels une vue plongeante sur le saut et la vallée de Grenoble.</p>
+            <p>Le projet défend une alternative à la démolition des équipements olympiques abandonnés. La forme du tremplin est conservée et devient le support d'une ascension rythmée par un motif dérivé des cinq anneaux olympiques, ponctuée de jeux et de paliers de repos.</p>
+            <p>Dans la tour, l'espace du jugement est retourné: antichambre de l'ascension au rez-de-chaussée, cuisine et espace commun au cœur du bâtiment, dortoir et cabines individuelles orientées vers la vallée en hauteur.</p>
+          </div>
+          <figure class="story-image">
+            <img src="assets/axonometrie-materiaux.jpg" alt="Axonométrie éclatée de la tour des juges montrant structure, circulations et matériaux" loading="lazy">
+          </figure>
+        </div>
+
+        <div class="process-grid" aria-label="Méthode de projet">
+          <article>
+            <span>1</span>
+            <h3>Préserver</h3>
+            <p>Conserver la présence brute du tremplin et de la tour pour garder lisible l'histoire olympique du site.</p>
+          </article>
+          <article>
+            <span>2</span>
+            <h3>Réactiver</h3>
+            <p>Transformer la pente en parcours sportif et ludique, jalonné d'étapes où les enfants collectent les cinq anneaux symboliques.</p>
+          </article>
+          <article>
+            <span>3</span>
+            <h3>Habiter</h3>
+            <p>Réinvestir la tour des juges comme refuge complet, ouvert sur la vallée et utilisable tout au long de l'année.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <p class="section-label">Ré-Form - documents visuels</p>
+        <h2>Du territoire au détail.</h2>
+        <div class="gallery">
+          <figure>
+            <img src="assets/plan-situation.jpg" alt="Plan de situation noir montrant topographie, arbres et implantation" loading="lazy">
+            <figcaption>Plan de situation - implantation et lecture du site.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/coupe-terrain.jpg" alt="Coupe de terrain avec pente, arbres et structures" loading="lazy">
+            <figcaption>Coupe de terrain - relation entre pente, parcours et structures.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/silhouette.jpg" alt="Rendu intérieur avec assise bois, claustra et ouverture sur le jardin" loading="lazy">
+            <figcaption>Ambiance intérieure - bois, lumière indirecte et seuil vers le paysage.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/interieur.jpg" alt="Perspective intérieure d'un espace en bois avec enfants et baie vitrée" loading="lazy">
+            <figcaption>Perspective habitée - échelle humaine, usages et matières.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/axonometrie-materiaux.jpg" alt="Axonométrie éclatée de la tour et de ses éléments constructifs" loading="lazy">
+            <figcaption>Axonométrie matériaux - structure existante, ajouts et organisation intérieure.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="manege">
+      <div class="wrap">
+        <div class="project-intro">
+          <div>
+            <p class="section-label">Second projet</p>
+            <h2>Manège, scénographie d'un défilé désertique.</h2>
+            <p class="lead">Dans l'enveloppe d'un ancien manège, le projet transforme l'espace en paysage de mode immersif. Une structure bois légère dialogue avec la charpente existante, tandis qu'un sol minéral, des plantes arides et une lumière rasante composent un décor de passage.</p>
+          </div>
+          <div class="meta" aria-label="Informations projet manège">
+            <div>
+              <span>Type</span>
+              Scénographie
+            </div>
+            <div>
+              <span>Programme</span>
+              Défilé
+            </div>
+            <div>
+              <span>Matières</span>
+              Bois, métal, sable
+            </div>
+            <div>
+              <span>Pièces</span>
+              Rendus d'ambiance
+            </div>
+          </div>
+        </div>
+
+        <figure class="feature-image">
+          <img src="assets/manege-vue-generale.jpg" alt="Scénographie de manège avec structure bois, cactus, lumière zénithale et podium" loading="lazy">
+        </figure>
+
+        <div class="process-grid" aria-label="Axes du projet manège">
+          <article>
+            <span>1</span>
+            <h3>Habiter l'existant</h3>
+            <p>Conserver la lecture de la halle et de ses poteaux métalliques, en installant une intervention réversible.</p>
+          </article>
+          <article>
+            <span>2</span>
+            <h3>Créer un paysage</h3>
+            <p>Introduire un sol sec, des masses végétales arides et des textures chaudes pour déplacer l'imaginaire du lieu.</p>
+          </article>
+          <article>
+            <span>3</span>
+            <h3>Mettre en scène</h3>
+            <p>Organiser la circulation du défilé autour d'une structure bois qui cadre les corps, la lumière et les regards.</p>
+          </article>
+        </div>
+
+        <div class="gallery">
+          <figure>
+            <img src="assets/manege-vue-generale.jpg" alt="Vue générale de la scénographie dans le manège" loading="lazy">
+            <figcaption>Vue générale - structure bois, sol minéral et parcours de défilé.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/manege-defile.jpg" alt="Défilé dans un décor de manège avec cactus et structure bois" loading="lazy">
+            <figcaption>Perspective habitée - relation entre corps, podium et décor désertique.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="documents">
+      <div class="wrap documents">
+        <div>
+          <p class="section-label">Livrables</p>
+          <h2>Plans et fichiers sources consultables.</h2>
+          <p class="lead">Les PDF originaux restent accessibles pour présenter les planches et les documents de dessin dans leur format complet.</p>
+        </div>
+        <div class="doc-list">
+          <a class="doc" href="projets/reform/01-01%20Rez-de-chauss%C3%A9e%20new.pdf" target="_blank" rel="noreferrer">
+              <span><strong>Plan rez-de-chaussée</strong><span>PDF - plan technique</span></span>
+            <em>Ouvrir</em>
+          </a>
+          <a class="doc" href="projets/reform/01-06 coupe terrain arbres 2.pdf" target="_blank" rel="noreferrer">
+              <span><strong>Coupe terrain et arbres</strong><span>PDF - coupe paysagère</span></span>
+            <em>Ouvrir</em>
+          </a>
+          <a class="doc" href="projets/reform/04 PLAN TREMPLIN.pdf" target="_blank" rel="noreferrer">
+              <span><strong>Plan tremplin</strong><span>PDF - dessin d'exécution</span></span>
+            <em>Ouvrir</em>
+          </a>
+          <a class="doc" href="style.png" target="_blank" rel="noreferrer">
+              <span><strong>Charte graphique</strong><span>PNG - palette, détails graphiques et typographies</span></span>
+            <em>Ouvrir</em>
+          </a>
+          <a class="doc" href="projets/man%C3%A8ge/Image%20v2.png" target="_blank" rel="noreferrer">
+              <span><strong>Manège - vue générale</strong><span>PNG - rendu original haute définition</span></span>
+            <em>Ouvrir</em>
+          </a>
+          <a class="doc" href="projets/man%C3%A8ge/WhatsApp%20Image%202026-04-03%20at%2009.32.232.png" target="_blank" rel="noreferrer">
+              <span><strong>Manège - perspective habitée</strong><span>PNG - rendu original</span></span>
+            <em>Ouvrir</em>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap contact">
+        <div>
+          <p class="section-label">Contact</p>
+          <h2>Parlons d'espace, de projet et d'usage.</h2>
+          <p>Disponible pour des projets d'architecture intérieure, de scénographie et de représentation visuelle sur Nice et la Côte d'Azur.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="button" href="mailto:anais.paul@mail-edc.com">anais.paul@mail-edc.com</a>
+          <a class="button" href="tel:+33617754915">06 17 75 49 15</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Anaïs Paul - Designer d'espace</span>
+      <span>Nice, Côte d'Azur</span>
+    </div>
+  </footer>
+</body>
+</html>
